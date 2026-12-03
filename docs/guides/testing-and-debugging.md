@@ -25,6 +25,12 @@ the observed output.
 <test-command> <affected-test-or-filter>
 ```
 
+For a user-facing UI, the regression check is a committed browser test in the main
+flow: one desktop and one narrow mobile viewport, a screenshot assertion for the screens
+the change affects, and an accessibility scan that fails on serious or critical
+violations. Update a screenshot baseline only after looking at the new image and naming
+the intended change in the report.
+
 Do not blindly retry a failing command, weaken assertions, expand timeouts, or call a
 failure intermittent without new evidence. A repeated failure means the hypothesis,
 test setup, dependency state, ownership, or scope needs investigation.
