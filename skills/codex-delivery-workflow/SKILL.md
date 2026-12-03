@@ -45,6 +45,14 @@ implies a one-to-one intelligence, cost, or pricing comparison across model fami
 - `full`: a specialist implements a bounded area, the primary verifies it, then a
   fresh reviewer inspects the fixed result for broad or high-risk work.
 
+A user-facing web UI keeps committed browser tests for its main flows, run in CI:
+desktop and narrow mobile viewports, screenshot comparison for key screens, and an
+automated accessibility check that fails on serious or critical violations (for example
+Playwright with `toHaveScreenshot` and `@axe-core/playwright`; keep Cypress where a
+repository already uses it). A UI change to a main flow without such a test adds or extends
+it in the same change, or the report names the gap. Screenshots taken during a session
+are evidence for review, not a test.
+
 Do not delegate merely to restate information already known to the primary. One helper
 is usually enough. Cheapen mechanics, never judgment: a cheaper role may take
 deterministic or easily checked work, while blocked-task diagnosis, severity
