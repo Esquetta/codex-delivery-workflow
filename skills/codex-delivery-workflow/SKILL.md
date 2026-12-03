@@ -49,7 +49,7 @@ A user-facing web UI keeps committed browser tests for its main flows, run in CI
 desktop and narrow mobile viewports, screenshot comparison for key screens, and an
 automated accessibility check that fails on serious or critical violations (for example
 Playwright with `toHaveScreenshot` and `@axe-core/playwright`; keep Cypress where a
-repository already uses it). A UI change to a flow without such a test adds or extends
+repository already uses it). A UI change to a main flow without such a test adds or extends
 it in the same change, or the report names the gap. Screenshots taken during a session
 are evidence for review, not a test.
 
